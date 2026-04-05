@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Артём — Маркетолог в фитнес-нише</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #080808;
+            --bg2: #0f0f0f;
+            --bg3: #161616;
+            --card: #111111;
+            --copper: #C4773A;
+            --copper2: #D4884B;
+            --copper-bg: rgba(196,119,58,0.12);
+            --copper-border: rgba(196,119,58,0.25);
+            --white: #ffffff;
+            --gray: #777777;
+            --light: #cccccc;
+            --border: rgba(255,255,255,0.07);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--copper); border-radius: 2px; }
+        ::selection { background: var(--copper); color: #fff; }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 22px 64px;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all .3s;
+        }
+        nav.scrolled {
+            background: rgba(8,8,8,.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 64px;
+        }
+        .logo { font-size: 22px; font-weight: 900; text-decoration: none; color: var(--white); letter-spacing: -0.5px; }
+        .logo span { color: var(--copper); }
+        .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+        .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray); text-decoration: none; transition: color .2s; }
+        .nav-links a:hover { color: var(--white); }
+        .nav-cta {
+            background: var(--copper) !important; color: #fff !important;
+            padding: 10px 22px; border-radius: 50px; font-weight: 700 !important;
+            transition: background .2s, transform .2s !important;
+        }
+        .nav-cta:hover { background: var(--copper2) !important; transform: translateY(-1px); color: #fff !important; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center;
+            padding: 120px 64px 80px;
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute;
+            top: -200px; right: -200px;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(196,119,58,.13) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-grid {
+            max-width: 1280px; width: 100%; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 420px; gap: 80px; align-items: center;
+        }
+        .hero-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--copper-bg); border: 1px solid var(--copper-border);
+            color: var(--copper); font-size: 13px; font-weight: 500;
+            padding: 8px 16px; border-radius: 50px; margin-bottom: 28px; letter-spacing: .3px;
+        }
+        .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--copper); }
+        h1 {
+            font-size: clamp(42px, 5.2vw, 70px);
+            font-weight: 900; line-height: 1.04; letter-spacing: -2.5px; margin-bottom: 22px;
+        }
+        h1 .c { color: var(--copper); }
+        .hero-sub {
+            font-size: 17px; color: var(--gray); line-height: 1.75;
+            margin-bottom: 40px; max-width: 500px;
+        }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 15px 30px; border-radius: 50px; font-weight: 700;
+            font-size: 15px; text-decoration: none; transition: all .2s; letter-spacing: -.2px;
+        }
+        .btn-fill { background: var(--copper); color: #fff; }
+        .btn-fill:hover { background: var(--copper2); transform: translateY(-2px); }
+        .btn-out { border: 1px solid var(--border); color: var(--light); }
+        .btn-out:hover { border-color: rgba(255,255,255,.2); color: #fff; }
+        .hero-stats { display: flex; gap: 44px; }
+        .stat-num {
+            font-size: 32px; font-weight: 900; letter-spacing: -1px; color: #fff;
+        }
+        .stat-num span { color: var(--copper); }
+        .stat-lbl { font-size: 13px; color: var(--gray); margin-top: 2px; }
+
+        /* hero photo */
+        .hero-photo-wrap { position: relative; }
+        .photo-glow {
+            position: absolute; inset: -2px; border-radius: 26px;
+            background: linear-gradient(135deg, var(--copper) 0%, transparent 55%);
+            opacity: .45; z-index: 1;
+        }
+        .hero-photo {
+            width: 100%; height: 500px;
+            object-fit: cover; object-position: center top;
+            border-radius: 24px; border: 1px solid var(--border);
+            position: relative; z-index: 2; display: block;
+        }
+        .photo-placeholder {
+            width: 100%; height: 500px;
+            border-radius: 24px; border: 1px solid var(--border);
+            background: var(--bg3); display: flex;
+            align-items: center; justify-content: center;
+            font-size: 13px; color: var(--gray); z-index: 2; position: relative;
+        }
+        .badge {
+            position: absolute; z-index: 3;
+            background: var(--bg3); border: 1px solid var(--border);
+            border-radius: 16px; padding: 14px 18px; backdrop-filter: blur(10px);
+        }
+        .badge-1 { top: 40px; right: -24px; }
+        .badge-2 { bottom: 60px; left: -24px; }
+        .badge-val { font-size: 20px; font-weight: 900; }
+        .badge-val span { color: var(--copper); }
+        .badge-lbl { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+        /* ── shared section ── */
+        .section { padding: 100px 64px; }
+        .wrap { max-width: 1280px; margin: 0 auto; }
+        .s-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--copper); font-size: 12px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px;
+        }
+        .s-tag::before { content: '•'; font-size: 18px; }
+        h2 {
+            font-size: clamp(34px, 4vw, 54px);
+            font-weight: 900; letter-spacing: -1.5px; line-height: 1.08; margin-bottom: 14px;
+        }
+        .s-sub { font-size: 16px; color: var(--gray); line-height: 1.7; max-width: 520px; }
+        .divider { max-width: 1280px; margin: 0 auto; height: 1px; background: var(--border); }
+
+        /* ── ABOUT ── */
+        .about { background: var(--bg2); }
+        .about-grid {
+            display: grid; grid-template-columns: 420px 1fr; gap: 80px; align-items: center;
+        }
+        .about-img-wrap { position: relative; }
+        .about-photo {
+            width: 100%; height: 520px; object-fit: cover; object-position: center top;
+            border-radius: 24px; border: 1px solid var(--border); display: block;
+        }
+        .about-photo-placeholder {
+            width: 100%; height: 520px; border-radius: 24px;
+            border: 1px solid var(--border); background: var(--bg3);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; color: var(--gray);
+        }
+        .about-chip {
+            position: absolute; bottom: 28px; right: -20px;
+            background: var(--copper); border-radius: 16px;
+            padding: 16px 20px; color: #fff;
+        }
+        .about-chip-n { font-size: 26px; font-weight: 900; letter-spacing: -0.5px; }
+        .about-chip-t { font-size: 12px; font-weight: 500; opacity: .85; }
+        .about-text { font-size: 16px; color: var(--light); line-height: 1.8; margin: 22px 0 30px; }
+        .list { display: flex; flex-direction: column; gap: 11px; }
+        .list-item {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 15px; color: var(--light);
+        }
+        .list-item::before {
+            content: ''; width: 6px; height: 6px;
+            border-radius: 50%; background: var(--copper); flex-shrink: 0;
+        }
+
+        /* ── PROCESS ── */
+        .process { background: var(--bg); }
+        .process-top {
+            display: flex; justify-content: space-between;
+            align-items: flex-end; margin-bottom: 50px; gap: 40px;
+        }
+        .steps {
+            display: grid; grid-template-columns: repeat(4,1fr); gap: 2px;
+        }
+        .step {
+            background: var(--card); border: 1px solid var(--border);
+            padding: 36px 30px; transition: all .3s; cursor: default;
+        }
+        .step:first-child { border-radius: 24px 0 0 24px; }
+        .step:last-child { border-radius: 0 24px 24px 0; }
+        .step:hover { border-color: var(--copper-border); background: var(--bg3); }
+        .step-n {
+            font-size: 52px; font-weight: 900; letter-spacing: -3px;
+            color: rgba(196,119,58,.18); line-height: 1; margin-bottom: 22px;
+        }
+        .step-t { font-size: 19px; font-weight: 700; margin-bottom: 10px; letter-spacing: -.3px; }
+        .step-d { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+        /* ── CASES ── */
+        .cases { background: var(--bg2); }
+        .cases-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 50px; }
+        .case {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 20px; padding: 30px; transition: all .3s;
+        }
+        .case:hover { border-color: var(--copper-border); transform: translateY(-4px); }
+        .case-chip {
+            display: inline-block;
+            background: var(--copper-bg); color: var(--copper);
+            font-size: 11px; font-weight: 700; padding: 5px 12px;
+            border-radius: 50px; margin-bottom: 18px;
+            text-transform: uppercase; letter-spacing: .5px;
+        }
+        .case-t { font-size: 19px; font-weight: 700; margin-bottom: 10px; letter-spacing: -.3px; line-height: 1.3; }
+        .case-d { font-size: 14px; color: var(--gray); line-height: 1.65; margin-bottom: 24px; }
+        .case-results { border-top: 1px solid var(--border); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+        .case-row { display: flex; justify-content: space-between; align-items: center; }
+        .case-lbl { font-size: 13px; color: var(--gray); }
+        .case-val { font-size: 14px; font-weight: 700; color: var(--copper); }
+
+        /* ── SERVICES ── */
+        .services { background: var(--bg); }
+        .svc-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; margin-top: 50px; }
+        .svc {
+            background: var(--card); border: 1px solid var(--border);
+            padding: 40px; transition: all .3s; position: relative; overflow: hidden;
+        }
+        .svc:nth-child(1) { border-radius: 24px 0 0 0; }
+        .svc:nth-child(2) { border-radius: 0 24px 0 0; }
+        .svc:nth-child(3) { border-radius: 0 0 0 24px; }
+        .svc:nth-child(4) { border-radius: 0 0 24px 0; }
+        .svc::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 2px; background: var(--copper); opacity: 0; transition: opacity .3s;
+        }
+        .svc:hover::before { opacity: 1; }
+        .svc:hover { background: var(--bg3); }
+        .svc-icon {
+            width: 50px; height: 50px; background: var(--copper-bg);
+            border: 1px solid var(--copper-border); border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; margin-bottom: 22px;
+        }
+        .svc-t { font-size: 22px; font-weight: 800; margin-bottom: 10px; letter-spacing: -.5px; }
+        .svc-d { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 22px; }
+        .svc-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 26px; }
+        .svc-item {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 13px; color: var(--light);
+        }
+        .svc-item::before { content: '→'; color: var(--copper); font-size: 12px; }
+        .svc-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--copper); font-size: 14px; font-weight: 600;
+            text-decoration: none; transition: gap .2s;
+        }
+        .svc-link:hover { gap: 14px; }
+
+        /* ── CTA ── */
+        .cta-section { background: var(--bg2); padding: 100px 64px; }
+        .cta-box {
+            max-width: 1280px; margin: 0 auto;
+            background: var(--bg3); border: 1px solid var(--border);
+            border-radius: 32px; padding: 80px;
+            display: flex; justify-content: space-between; align-items: center; gap: 40px;
+            position: relative; overflow: hidden;
+        }
+        .cta-box::before {
+            content: ''; position: absolute; top: -100px; right: -100px;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(196,119,58,.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .cta-t {
+            font-size: clamp(30px, 3.5vw, 48px);
+            font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; max-width: 560px;
+        }
+        .cta-t .c { color: var(--copper); }
+        .cta-btns { display: flex; flex-direction: column; gap: 14px; flex-shrink: 0; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--bg); padding: 36px 64px;
+            border-top: 1px solid var(--border);
+        }
+        .foot {
+            max-width: 1280px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .foot-logo { font-size: 18px; font-weight: 900; text-decoration: none; color: #fff; letter-spacing: -.5px; }
+        .foot-logo span { color: var(--copper); }
+        .foot-copy { font-size: 13px; color: var(--gray); }
+
+        /* ── ANIMATIONS ── */
+        .fi { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+        .fi.on { opacity: 1; transform: none; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            nav, nav.scrolled { padding-left: 36px; padding-right: 36px; }
+            .section, .hero, .cta-section { padding-left: 36px; padding-right: 36px; }
+            footer { padding-left: 36px; padding-right: 36px; }
+            .hero-grid, .about-grid { grid-template-columns: 1fr; }
+            .hero-grid { gap: 50px; }
+            .hero-photo-wrap, .about-img-wrap { display: none; }
+            .steps { grid-template-columns: repeat(2,1fr); }
+            .step:nth-child(1) { border-radius: 24px 0 0 0; }
+            .step:nth-child(2) { border-radius: 0 24px 0 0; }
+            .step:nth-child(3) { border-radius: 0 0 0 24px; }
+            .step:nth-child(4) { border-radius: 0 0 24px 0; }
+            .cases-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 16px 20px; }
+            nav.scrolled { padding: 14px 20px; }
+            .nav-links { display: none; }
+            .hero, .section, .cta-section { padding-left: 20px; padding-right: 20px; }
+            footer { padding-left: 20px; padding-right: 20px; }
+            h1 { font-size: 38px; letter-spacing: -1.5px; }
+            .hero-stats { gap: 22px; }
+            .steps { grid-template-columns: 1fr; }
+            .step:nth-child(1) { border-radius: 24px 24px 0 0; }
+            .step:nth-child(2), .step:nth-child(3) { border-radius: 0; }
+            .step:nth-child(4) { border-radius: 0 0 24px 24px; }
+            .cases-grid, .svc-grid { grid-template-columns: 1fr; }
+            .svc:nth-child(1) { border-radius: 24px 24px 0 0; }
+            .svc:nth-child(2), .svc:nth-child(3) { border-radius: 0; }
+            .svc:nth-child(4) { border-radius: 0 0 24px 24px; }
+            .cta-box { flex-direction: column; padding: 40px 24px; }
+            .foot { flex-direction: column; gap: 14px; text-align: center; }
+            .process-top { flex-direction: column; gap: 14px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <a href="#" class="logo">Артём<span>.</span></a>
+    <ul class="nav-links">
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#process">Как работаем</a></li>
+        <li><a href="#cases">Кейсы</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#contact" class="nav-cta">Связаться</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-grid">
+        <div>
+            <div class="hero-tag">Маркетинг для фитнес-ниши</div>
+            <h1>Привожу клиентов<br>для <span class="c">фитнес-бизнеса</span><br>через соцсети</h1>
+            <p class="hero-sub">Помогаю тренерам, онлайн-школам и студиям выстраивать системный поток клиентов. Работаю только с фитнесом — знаю нишу изнутри.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-fill">Обсудить проект →</a>
+                <a href="#cases" class="btn btn-out">Посмотреть кейсы</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-num"><span class="cnt" data-t="50">0</span>+</div>
+                    <div class="stat-lbl">клиентов в нише</div>
+                </div>
+                <div>
+                    <div class="stat-num"><span class="cnt" data-t="3">0</span> года</div>
+                    <div class="stat-lbl">в фитнес-маркетинге</div>
+                </div>
+                <div>
+                    <div class="stat-num">×<span class="cnt" data-t="3">0</span></div>
+                    <div class="stat-lbl">средний рост охватов</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-photo-wrap">
+            <div class="photo-glow"></div>
+            <img src="photo.jpg" alt="Артём" class="hero-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="photo-placeholder" style="display:none">📷 Фото</div>
+            <div class="badge badge-1">
+                <div class="badge-val"><span>50</span>+</div>
+                <div class="badge-lbl">Довольных клиентов</div>
+            </div>
+            <div class="badge badge-2">
+                <div class="badge-val">×<span>3</span></div>
+                <div class="badge-lbl">Средний рост охватов</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+    <div class="wrap">
+        <div class="about-grid">
+            <div class="about-img-wrap">
+                <img src="photo.jpg" alt="Артём" class="about-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="about-photo-placeholder" style="display:none">📷 Фото</div>
+                <div class="about-chip">
+                    <div class="about-chip-n">3+</div>
+                    <div class="about-chip-t">года в нише</div>
+                </div>
+            </div>
+            <div class="fi">
+                <div class="s-tag">Обо мне</div>
+                <h2>Артём.<br>Маркетолог, который живёт фитнесом</h2>
+                <p class="about-text">Работаю исключительно с фитнес-нишей — это осознанный выбор. Знаю боли тренеров изнутри, понимаю аудиторию и точно знаю, какой контент конвертирует подписчиков в реальных клиентов.</p>
+                <p class="about-text" style="margin-top:-8px">За 3+ года помог десяткам фитнес-экспертов выстроить стабильный поток заявок без слива бюджета и хаотичного постинга.</p>
+                <div class="list">
+                    <div class="list-item">Продвижение личного бренда тренера в Instagram и TikTok</div>
+                    <div class="list-item">Запуск онлайн-продуктов и марафонов с нуля</div>
+                    <div class="list-item">Построение контент-воронок под разные сегменты</div>
+                    <div class="list-item">Таргетированная реклама для студий и тренеров</div>
+                    <div class="list-item">Стратегическое консультирование по контент-маркетингу</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROCESS -->
+<section class="section process" id="process">
+    <div class="wrap">
+        <div class="process-top">
+            <div>
+                <div class="s-tag">Процесс</div>
+                <h2 class="fi">Как мы работаем</h2>
+            </div>
+            <p class="s-sub fi">Чёткая система без воды — от первого созвона до первых заявок</p>
+        </div>
+        <div class="steps">
+            <div class="step fi">
+                <div class="step-n">01</div>
+                <div class="step-t">Разбор и аудит</div>
+                <div class="step-d">Анализирую ваш профиль, нишу и конкурентов. Нахожу точки роста и слабые места.</div>
+            </div>
+            <div class="step fi">
+                <div class="step-n">02</div>
+                <div class="step-t">Стратегия</div>
+                <div class="step-d">Прописываю детальный план продвижения под ваши цели. Никаких шаблонов — только индивидуально.</div>
+            </div>
+            <div class="step fi">
+                <div class="step-n">03</div>
+                <div class="step-t">Запуск</div>
+                <div class="step-d">Реализуем стратегию: создаём контент, выстраиваем воронки, запускаем рекламу.</div>
+            </div>
+            <div class="step fi">
+                <div class="step-n">04</div>
+                <div class="step-t">Результат</div>
+                <div class="step-d">Масштабируем рабочие связки. Вы всегда знаете, что происходит — полная прозрачность.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CASES -->
+<section class="section cases" id="cases">
+    <div class="wrap">
+        <div class="s-tag">Кейсы</div>
+        <h2 class="fi">Реальные результаты<br>реальных клиентов</h2>
+        <div class="cases-grid">
+            <div class="case fi">
+                <div class="case-chip">Онлайн-тренер</div>
+                <div class="case-t">С 0 до 200 учеников за 3 месяца через Reels-воронку</div>
+                <div class="case-d">Тренер по йоге хотел выйти в онлайн. Выстроили контент-стратегию, запустили Reels-воронку и организовали первый марафон.</div>
+                <div class="case-results">
+                    <div class="case-row"><span class="case-lbl">Охваты</span><span class="case-val">+2400%</span></div>
+                    <div class="case-row"><span class="case-lbl">Учеников в первый месяц</span><span class="case-val">64 человека</span></div>
+                    <div class="case-row"><span class="case-lbl">Срок</span><span class="case-val">3 месяца</span></div>
+                </div>
+            </div>
+            <div class="case fi">
+                <div class="case-chip">Фитнес-студия</div>
+                <div class="case-t">Снизили стоимость заявки с 890₽ до 340₽ через таргет</div>
+                <div class="case-d">Студия пилатеса тратила большой бюджет без результата. Пересобрали аудитории, заменили креативы, перезапустили кампании.</div>
+                <div class="case-results">
+                    <div class="case-row"><span class="case-lbl">Стоимость заявки</span><span class="case-val">−62%</span></div>
+                    <div class="case-row"><span class="case-lbl">Записей в месяц</span><span class="case-val">+180</span></div>
+                    <div class="case-row"><span class="case-lbl">ROI</span><span class="case-val">×4.2</span></div>
+                </div>
+            </div>
+            <div class="case fi">
+                <div class="case-chip">Личный бренд</div>
+                <div class="case-t">Тренер по силовым: ×4 охваты и очередь на 2 месяца вперёд</div>
+                <div class="case-d">Опытный тренер не умел упаковать себя в соцсетях. Выстроили личный бренд и запустили продвижение через экспертный контент.</div>
+                <div class="case-results">
+                    <div class="case-row"><span class="case-lbl">Охваты</span><span class="case-val">×4.1</span></div>
+                    <div class="case-row"><span class="case-lbl">Подписчики</span><span class="case-val">+3 800</span></div>
+                    <div class="case-row"><span class="case-lbl">Клиентов в очереди</span><span class="case-val">23 человека</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+    <div class="wrap">
+        <div class="s-tag">Услуги</div>
+        <h2 class="fi">Чем могу помочь</h2>
+        <div class="svc-grid">
+            <div class="svc fi">
+                <div class="svc-icon">🏆</div>
+                <div class="svc-t">Продвижение личного бренда</div>
+                <div class="svc-d">Выстраиваю узнаваемый экспертный образ в соцсетях, который привлекает клиентов без прямой рекламы.</div>
+                <div class="svc-list">
+                    <div class="svc-item">Аудит и упаковка профиля</div>
+                    <div class="svc-item">Контент-стратегия на 3 месяца</div>
+                    <div class="svc-item">Темы, форматы и подача контента</div>
+                    <div class="svc-item">Работа с аудиторией и охватами</div>
+                </div>
+                <a href="#contact" class="svc-link">Узнать подробнее →</a>
+            </div>
+            <div class="svc fi">
+                <div class="svc-icon">🚀</div>
+                <div class="svc-t">Запуск продукта</div>
+                <div class="svc-d">Запускаю курсы, марафоны и программы тренировок с нуля — от идеи до первых продаж.</div>
+                <div class="svc-list">
+                    <div class="svc-item">Упаковка продукта и оффер</div>
+                    <div class="svc-item">Прогрев аудитории перед запуском</div>
+                    <div class="svc-item">Продающий контент и воронка</div>
+                    <div class="svc-item">Сопровождение в день продаж</div>
+                </div>
+                <a href="#contact" class="svc-link">Узнать подробнее →</a>
+            </div>
+            <div class="svc fi">
+                <div class="svc-icon">🔄</div>
+                <div class="svc-t">Сбор контент-воронки</div>
+                <div class="svc-d">Создаю систему контента, которая ведёт подписчика от первого касания до покупки автоматически.</div>
+                <div class="svc-list">
+                    <div class="svc-item">Карта пути клиента</div>
+                    <div class="svc-item">Контент под каждый этап воронки</div>
+                    <div class="svc-item">Триггеры и точки конверсии</div>
+                    <div class="svc-item">Автоматизация где возможно</div>
+                </div>
+                <a href="#contact" class="svc-link">Узнать подробнее →</a>
+            </div>
+            <div class="svc fi">
+                <div class="svc-icon">💬</div>
+                <div class="svc-t">Консультация по контенту</div>
+                <div class="svc-d">Разберём аккаунт, найдём узкие места и составим чёткий план действий на ближайшие 30 дней.</div>
+                <div class="svc-list">
+                    <div class="svc-item">Разбор аккаунта и аналитика</div>
+                    <div class="svc-item">Анализ конкурентов в нише</div>
+                    <div class="svc-item">Конкретный план действий</div>
+                    <div class="svc-item">Запись созвона остаётся у вас</div>
+                </div>
+                <a href="#contact" class="svc-link">Узнать подробнее →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+    <div class="cta-box">
+        <div>
+            <div class="s-tag">Контакт</div>
+            <div class="cta-t">Готовы выстроить системный поток <span class="c">клиентов?</span></div>
+        </div>
+        <div class="cta-btns">
+            <a href="https://t.me/ТВОЙ_ТЕЛЕГРАМ" class="btn btn-fill" target="_blank">Написать в Telegram →</a>
+            <a href="https://instagram.com/ТВОЙ_ИНСТАГРАМ" class="btn btn-out" target="_blank">Instagram</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="foot">
+        <a href="#" class="foot-logo">Артём<span>.</span></a>
+        <div class="foot-copy">© 2025 Артём Владимирович · Маркетолог в фитнес-нише</div>
+    </div>
+</footer>
+
+<script>
+    // Sticky nav
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Fade-in on scroll
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fi').forEach((el, i) => {
+        el.style.transitionDelay = (i % 4) * 0.08 + 's';
+        obs.observe(el);
+    });
+
+    // Counter animation
+    const cntObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            const t = +e.target.dataset.t;
+            let cur = 0, step = t / 60;
+            const tick = setInterval(() => {
+                cur = Math.min(cur + step, t);
+                e.target.textContent = Math.floor(cur);
+                if (cur >= t) clearInterval(tick);
+            }, 16);
+            cntObs.unobserve(e.target);
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.cnt').forEach(el => cntObs.observe(el));
+</script>
+</body>
+</html>
